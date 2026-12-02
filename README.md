@@ -11,7 +11,7 @@ on Android, family friendly (3+), designed for low-end phones.
 
 - **Android APK** — [latest release](https://github.com/hyperchainpro/Rabbit-s-Journey/releases/latest)
   (64-bit, 32-bit and universal builds; test-signed, sideload only).
-- **Mirror** — <https://rabbit-journey-download-77c1-preview.freebuff.site>
+- **Mirror** — <https://rabbit-s-journey-downloads-y9xurf-preview.freebuff.site>
   hosts the APKs, the full source archive and SHA-256 checksums.
 - **Source** — clone this repository or grab `rabbit-journey-source.zip` from the
   mirror. Releases are built by
