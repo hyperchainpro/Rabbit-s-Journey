@@ -1,0 +1,24 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - .dart_tool/**
+    - android/**
+    - web/**
+  errors:
+    todo: ignore
+    # Flutter 3.50 deprecates `package:flutter/material.dart` in favour of
+    # `package:material_ui`. The classic import is kept so the project still
+    # builds on older Flutter stable releases, so the notice is muted.
+    deprecated_member_use: ignore
+
+linter:
+  rules:
+    prefer_const_constructors: false
+    prefer_const_declarations: false
+    prefer_const_literals_to_create_immutables: false
+    use_super_parameters: false
+    sort_child_properties_last: false
+    avoid_print: true
+    unnecessary_lambdas: false

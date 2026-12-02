@@ -1,0 +1,69 @@
+default_platform(:android)
+
+# Paths are resolved from the repository root so the lanes can run from
+# anywhere: `bundle exec fastlane android internal`.
+PROJECT_ROOT = File.expand_path("..", __dir__)
+AAB_PATH = File.join(
+  PROJECT_ROOT,
+  "build",
+  "app",
+  "outputs",
+  "bundle",
+  "release",
+  "app-release.aab"
+)
+
+def flutter(*args)
+  sh("cd #{PROJECT_ROOT} && flutter #{args.join(' ')}")
+end
+
+platform :android do
+  desc "Run static analysis and resolve packages"
+  lane :check do
+    flutter("pub", "get")
+    flutter("analyze")
+  end
+
+  desc "Build a signed release App Bundle"
+  lane :build_aab do
+    flutter("build", "appbundle", "--release")
+    UI.message("Built #{AAB_PATH}")
+  end
+
+  desc "Build and upload to the Play Store internal track"
+  lane :internal do
+    # PLAY_STORE_JSON_KEY holds the path to the Play Console service-account
+    # JSON key. Keep it in the environment, never in the repo.
+    json_key = ENV["PLAY_STORE_JSON_KEY"]
+    UI.user_error!("PLAY_STORE_JSON_KEY is not set") if json_key.nil? || json_key.empty?
+
+    build_aab
+    upload_to_play_store(
+      track: "internal",
+      aab: AAB_PATH,
+      json_key: json_key,
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      release_status: "draft"
+    )
+  end
+
+  desc "Promote the latest internal build to production (manual review step)"
+  lane :promote do
+    json_key = ENV["PLAY_STORE_JSON_KEY"]
+    UI.user_error!("PLAY_STORE_JSON_KEY is not set") if json_key.nil? || json_key.empty?
+
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: "production",
+      json_key: json_key,
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

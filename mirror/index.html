@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF7E8">
+<title>Unduh Rabbit's Journey — APK & Source Code</title>
+<meta name="description" content="Unduh APK Rabbit's Journey dan source code lengkapnya. Platformer 2D santai untuk Android dan browser.">
+<style>
+  :root {
+    --cream: #FFF7E8;
+    --ink: #3A3226;
+    --soft: #6E6252;
+    --primary: #2F8F6F;
+    --primary-dark: #1D5F49;
+    --accent: #E7A93C;
+    --carrot: #F08A3C;
+    --line: rgba(58, 50, 38, .18);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 15% 0%, #E9F6EF 0%, rgba(233, 246, 239, 0) 70%),
+      radial-gradient(800px 460px at 100% 10%, #FFF1D6 0%, rgba(255, 241, 214, 0) 65%),
+      var(--cream);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    padding: 28px 18px 60px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { display: flex; gap: 20px; align-items: center; margin-bottom: 28px; }
+  .badge {
+    width: 84px; height: 84px; flex: 0 0 auto; border-radius: 24px;
+    display: grid; place-items: center; font-size: 42px;
+    background: linear-gradient(160deg, #ffffff, #F4E8D2);
+    border: 2px solid var(--ink);
+    box-shadow: 0 12px 0 -4px rgba(58, 50, 38, .16), 0 16px 30px rgba(58, 50, 38, .16);
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(26px, 5vw, 38px); letter-spacing: -.6px; line-height: 1.1; }
+  .tagline { margin: 0; color: var(--soft); font-size: 14.5px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip {
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px;
+    background: #fff; border: 1.5px solid var(--line); color: var(--soft);
+  }
+  h2 { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); margin: 30px 0 12px; }
+  .card {
+    background: rgba(255, 255, 255, .82);
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 0 10px 0 -3px rgba(58, 50, 38, .12), 0 22px 40px rgba(58, 50, 38, .10);
+    padding: 18px;
+  }
+  .downloads { display: grid; gap: 12px; }
+  .download {
+    display: flex; align-items: center; gap: 14px; text-decoration: none;
+    color: var(--ink); border: 2px solid var(--line); border-radius: 18px;
+    padding: 14px 16px; background: #fff; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .download:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 10px 24px rgba(47, 143, 111, .16); }
+  .download .icon {
+    width: 46px; height: 46px; flex: 0 0 auto; border-radius: 14px; display: grid; place-items: center;
+    background: #E9F6EF; color: var(--primary-dark); border: 2px solid rgba(47, 143, 111, .28);
+  }
+  .download.primary { background: linear-gradient(180deg, #F4FBF7, #fff); border-color: var(--primary); }
+  .download.primary .icon { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+  .download .text { flex: 1 1 auto; min-width: 0; }
+  .download strong { display: block; font-size: 15px; }
+  .download span { display: block; font-size: 12.5px; color: var(--soft); }
+  .download .size { font-size: 12px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+  .pill {
+    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .6px;
+    background: var(--accent); color: #3A2A0B; border-radius: 99px; padding: 2px 8px; margin-left: 6px;
+    vertical-align: 2px;
+  }
+  .two { display: grid; gap: 14px; grid-template-columns: 1.35fr 1fr; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+  ol { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--soft); }
+  ol li { margin-bottom: 7px; }
+  code { background: #F1E8D6; border-radius: 6px; padding: 1px 5px; font-size: 12px; }
+  footer { margin-top: 30px; font-size: 12.5px; color: var(--soft); text-align: center; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+  .links a { color: var(--primary-dark); font-weight: 700; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .note {
+    margin-top: 14px; font-size: 12px; color: var(--soft);
+    background: #FFF6E2; border: 1.5px dashed rgba(231, 169, 60, .7);
+    border-radius: 14px; padding: 10px 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge" aria-hidden="true">🐇</div>
+    <div>
+      <h1>Rabbit's Journey</h1>
+      <p class="tagline">Platformer 2D santai — bantu kelinci putih pulang melewati 50 level di lima dunia.</p>
+      <div class="stats">
+        <span class="chip">🎮 Android APK</span>
+        <span class="chip">🌐 Main di browser</span>
+        <span class="chip">📦 Source code lengkap</span>
+        <span class="chip">👨‍👩‍👧 Ramah keluarga 3+</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2 style="margin-top:6px">Unduh APK</h2>
+    <div class="downloads">
+      <a class="download primary" href="rabbit-journey-arm64-v8a.apk" download>
+        <span class="icon">⬇</span>
+        <span class="text">
+          <strong>Android 64-bit <span class="pill">DISARANKAN</span></strong>
+          <span>Untuk hampir semua HP Android modern (arm64-v8a).</span>
+        </span>
+        <span class="size">APK</span>
+      </a>
+      <a class="download" href="rabbit-journey-armeabi-v7a.apk" download>
+        <span class="icon">⬇</span>
+        <span class="text">
+          <strong>Android 32-bit</strong>
+          <span>Untuk HP lama atau perangkat armeabi-v7a.</span>
+        </span>
+        <span class="size">APK</span>
+      </a>
+      <a class="download" href="rabbit-journey-universal.apk" download>
+        <span class="icon">⬇</span>
+        <span class="text">
+          <strong>Universal (semua perangkat)</strong>
+          <span>Satu file untuk 32-bit dan 64-bit. Ukuran lebih besar.</span>
+        </span>
+        <span class="size">APK</span>
+      </a>
+    </div>
+
+    <h2>Source code</h2>
+    <div class="downloads">
+      <a class="download" href="rabbit-journey-source.zip" download>
+        <span class="icon">📦</span>
+        <span class="text">
+          <strong>Source code lengkap (Flutter + Flame)</strong>
+          <span>Semua file proyek, aset, tes, dan panduan build.</span>
+        </span>
+        <span class="size">ZIP</span>
+      </a>
+      <a class="download" href="https://github.com/hyperchainpro/Rabbit-s-Journey" target="_blank" rel="noopener">
+        <span class="icon">🐙</span>
+        <span class="text">
+          <strong>Repository GitHub</strong>
+          <span>Riwayat commit, issue, dan rilis terbaru.</span>
+        </span>
+        <span class="size">Git</span>
+      </a>
+    </div>
+
+    <div class="note">
+      APK ini ditandatangani dengan debug key untuk pengujian di perangkat, bukan untuk
+      diunggah ke Play Store. Aktifkan <em>Instal dari sumber tidak dikenal</em> saat
+      diminta, lalu buka file APK untuk memasang.
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:16px">
+    <div class="card">
+      <h2 style="margin-top:6px">Cara pasang APK</h2>
+      <ol>
+        <li>Unduh APK 64-bit di atas lewat browser HP.</li>
+        <li>Buka file di folder <code>Download</code>.</li>
+        <li>Izinkan <em>Instal aplikasi tidak dikenal</em> untuk browser atau pengelola file.</li>
+        <li>Ketuk <strong>Instal</strong>, lalu buka <strong>Rabbit's Journey</strong>.</li>
+        <li>Pilih <strong>Main</strong>, atur musik dan bahasa di <strong>Pengaturan</strong>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:6px">Kontrol</h2>
+      <ol>
+        <li><strong>Joystick kiri</strong> untuk berjalan dan berlari.</li>
+        <li><strong>Tombol lompat</strong>: ketuk untuk melompat, tahan agar lebih tinggi.</li>
+        <li>Ketuk lompat lagi di udara untuk <strong>lompat ganda</strong>.</li>
+        <li><strong>Bolt</strong> untuk dash dan menghancurkan peti.</li>
+        <li>Kumpulkan wortel untuk membuka gerbang <strong>RUMAH</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    <div class="links">
+      <a href="https://rabbit-s-journey-ndz8nc.freebuff.site">Main di browser</a>
+      <span>·</span>
+      <a href="https://github.com/hyperchainpro/Rabbit-s-Journey/releases/latest">Rilis GitHub</a>
+      <span>·</span>
+      <a href="SHA256SUMS.txt">Checksum SHA-256</a>
+    </div>
+    <p>Rabbit's Journey · dibuat dengan Flutter + Flame · semua progres tersimpan di perangkat.</p>
+  </footer>
+</div>
+</body>
+</html>

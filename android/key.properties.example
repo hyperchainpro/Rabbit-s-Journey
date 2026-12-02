@@ -1,0 +1,6 @@
+# Copy this file to android/key.properties and fill in real values.
+# android/key.properties and the .jks file it points to must never be committed.
+storePassword=your-keystore-password
+keyPassword=your-key-password
+keyAlias=upload
+storeFile=/absolute/path/to/upload-keystore.jks

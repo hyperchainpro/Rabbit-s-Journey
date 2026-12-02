@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Rabbit's Journey — platformer 2D santai: bantu kelinci putih pulang melewati 50 level di lima dunia.">
+  <meta name="theme-color" content="#FFF7E8">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rabbit's Journey">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Rabbit's Journey</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: #FFF7E8;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: radial-gradient(circle at 50% 35%, #FFF7E8 0%, #F1E7D3 70%, #E7DAC2 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #3A3226;
+      transition: opacity .35s ease;
+      z-index: 10;
+    }
+    #splash img {
+      width: 120px;
+      height: 120px;
+      border-radius: 26px;
+      box-shadow: 0 10px 26px rgba(58, 50, 38, .18);
+    }
+    #splash h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: .2px; }
+    #splash p { margin: 0; font-size: 13px; color: #6E6252; }
+    .bar { width: 160px; height: 6px; border-radius: 99px; background: #E4D8C3; overflow: hidden; }
+    .bar span {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 99px;
+      background: #2F8F6F;
+      animation: slide 1.2s ease-in-out infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+    body.ready #splash { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="icons/Icon-192.png" alt="Rabbit's Journey">
+    <h1>Rabbit's Journey</h1>
+    <p>Memuat petualangan…</p>
+    <div class="bar"><span></span></div>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+  <!-- Custom ad hook: inert until configured in ads.js (see docs/ads.md). -->
+  <script src="ads.js" defer></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.body.classList.add('ready');
+    });
+  </script>
+</body>
+</html>
